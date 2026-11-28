@@ -1,0 +1,144 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Strict Validation Blueprint matching firebase-blueprint.json
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'currentLevel',
+          'highestLevel',
+          'gems',
+          'languageMode',
+          'soundEnabled',
+          'themePreset',
+          'motionEnabled',
+          'bgDimness',
+          'footerName',
+          'footerGlowColor',
+          'bonusJarProgress',
+          'totalBonusWords',
+          'lastDailySpinDate',
+          'tagalogMilestoneSeen',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'currentLevel',
+          'highestLevel',
+          'gems',
+          'languageMode',
+          'soundEnabled',
+          'themePreset',
+          'motionEnabled',
+          'bgDimness',
+          'footerName',
+          'footerGlowColor',
+          'bonusJarProgress',
+          'totalBonusWords',
+          'lastDailySpinDate',
+          'tagalogMilestoneSeen',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.displayName is string && data.displayName.size() <= 60 &&
+        data.currentLevel is number && data.currentLevel >= 1 && data.currentLevel <= 10000 &&
+        data.highestLevel is number && data.highestLevel >= 1 && data.highestLevel <= 10000 &&
+        data.gems is number && data.gems >= 0 && data.gems <= 10000000 &&
+        data.languageMode is string && data.languageMode.size() <= 16 &&
+        data.languageMode in ['auto', 'english', 'tagalog'] &&
+        data.soundEnabled is bool &&
+        data.themePreset is string && data.themePreset.size() <= 24 &&
+        data.themePreset in ['lanterns', 'sunset_castle', 'starry_night', 'autumn_forest', 'custom'] &&
+        data.motionEnabled is bool &&
+        data.bgDimness is number && data.bgDimness >= 0.1 && data.bgDimness <= 0.85 &&
+        data.footerName is string && data.footerName.size() <= 40 &&
+        data.footerGlowColor is string && data.footerGlowColor.size() <= 16 &&
+        data.footerGlowColor in ['gold', 'rose', 'purple', 'cyan'] &&
+        data.bonusJarProgress is number && data.bonusJarProgress >= 0 && data.bonusJarProgress <= 10 &&
+        data.totalBonusWords is number && data.totalBonusWords >= 0 && data.totalBonusWords <= 1000000 &&
+        data.lastDailySpinDate is string && data.lastDailySpinDate.size() <= 16 &&
+        data.tagalogMilestoneSeen is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+        isVerified() &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isVerified() &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'currentLevel',
+            'highestLevel',
+            'gems',
+            'languageMode',
+            'soundEnabled',
+            'themePreset',
+            'motionEnabled',
+            'bgDimness',
+            'footerName',
+            'footerGlowColor',
+            'bonusJarProgress',
+            'totalBonusWords',
+            'lastDailySpinDate',
+            'tagalogMilestoneSeen',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(userId) && isVerified() && isOwner(userId);
+    }
+  }
+}

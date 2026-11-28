@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth cinematic Ken Burns zoom & pan */
+@keyframes kenBurnsPan {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(-2.4%, -1.8%, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(2.2%, 1.4%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsPan 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Golden shimmer text sweep for praise pop-ups */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-gold-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #f59e0b 0%,
+    #fef08a 26%,
+    #ffffff 45%,
+    #fde047 62%,
+    #f59e0b 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 1.3s linear infinite;
+}
+
+/* Energetic scale-bounce praise badge entrance */
+@keyframes praisePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) translateY(18px) rotate(-4deg);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1.16) translateY(-6px) rotate(1.5deg);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(0.96) translateY(0px) rotate(-0.5deg);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88) translateY(-28px);
+  }
+}
+
+.animate-praise-pop {
+  animation: praisePop 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Tactile solved crossword tile reveal */
+@keyframes tilePop {
+  0% {
+    transform: scale(0.72) rotateX(65deg);
+    opacity: 0.4;
+  }
+  55% {
+    transform: scale(1.12) rotateX(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-tile-pop {
+  animation: tilePop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle pulse when swiping an already-found word */
+@keyframes tilePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.11);
+  }
+}
+
+.animate-tile-pulse {
+  animation: tilePulse 0.28s ease-out;
+}
+
+/* Invalid word horizontal shake */
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake-x {
+  animation: shakeX 0.28s ease-in-out;
+}
+
+/* Breathing illuminated custom footer name */
+@keyframes footerBreathe {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.028);
+  }
+}
+
+.animate-footer-breathe {
+  animation: footerBreathe 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Floating micro-sparkles around the custom footer name */
+@keyframes microSparkle {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.4) rotate(0deg);
+  }
+  45% {
+    opacity: 0.95;
+    transform: translateY(-3px) scale(1) rotate(35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.3) rotate(80deg);
+  }
+}
+
+.animate-micro-sparkle {
+  animation: microSparkle 2.8s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar inside modals */
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+/* Upper animated custom logo float, pulse & shimmer */
+@keyframes logoFloatPulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.45), 0 0 28px rgba(245, 158, 11, 0.22);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.045);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.78), 0 0 40px rgba(245, 158, 11, 0.36);
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloatPulse 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes logoSheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  45%, 100% {
+    transform: translateX(220%) skewX(-24deg);
+  }
+}
+
+.animate-logo-sheen {
+  animation: logoSheen 3.6s ease-in-out infinite;
+}
+
+/* Vibrant upper custom name shimmer waves + gentle float */
+@keyframes nameWaveFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes nameGentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-name-float {
+  animation: nameGentleFloat 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.text-wave-rainbow {
+  background-image: linear-gradient(
+    90deg,
+    #fde047 0%,
+    #fb7185 22%,
+    #c084fc 44%,
+    #38bdf8 66%,
+    #34d399 84%,
+    #fde047 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nameWaveFlow 3.2s linear infinite;
+}
+
+.text-wave-gold {
+  background-image: linear-gradient(
+    90deg,
+    #f59e0b 0%,
+    #fef08a 28%,
+    #ffffff 50%,
+    #fcd34d 72%,
+    #f59e0b 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nameWaveFlow 2.6s linear infinite;
+}
+
+.text-wave-rose {
+  background-image: linear-gradient(
+    90deg,
+    #fb7185 0%,
+    #fbcfe8 30%,
+    #fde68a 55%,
+    #f472b6 80%,
+    #fb7185 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nameWaveFlow 2.8s linear infinite;
+}
+
+.text-wave-aurora {
+  background-image: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #6ee7b7 30%,
+    #e0f2fe 54%,
+    #a78bfa 78%,
+    #38bdf8 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nameWaveFlow 3s linear infinite;
+}
+
+/* Lively animated dancing girl celebration keyframes */
+@keyframes danceBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  25% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(1.5deg);
+  }
+  75% {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+}
+
+@keyframes danceSway {
+  0%, 100% {
+    transform: rotate(-6deg) translateX(-2px);
+  }
+  50% {
+    transform: rotate(6deg) translateX(2px);
+  }
+}
+
+@keyframes danceArmLeft {
+  0%, 100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes danceArmRight {
+  0%, 100% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes danceHairBounce {
+  0%, 100% {
+    transform: rotate(-7deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(8deg) scaleY(1.06);
+  }
+}
+
+@keyframes danceNoteFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6) rotate(-10deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.8) rotate(-8deg);
+  }
+}
+
+.animate-dance-bounce {
+  animation: danceBounce 0.95s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-dance-sway {
+  animation: danceSway 0.95s ease-in-out infinite;
+  transform-origin: 100px 104px;
+}
+
+.animate-dance-arm-l {
+  animation: danceArmLeft 0.72s ease-in-out infinite;
+  transform-origin: 78px 88px;
+}
+
+.animate-dance-arm-r {
+  animation: danceArmRight 0.72s ease-in-out infinite;
+  transform-origin: 122px 88px;
+}
+
+.animate-dance-hair-l {
+  animation: danceHairBounce 0.72s ease-in-out infinite;
+  transform-origin: 72px 54px;
+}
+
+.animate-dance-hair-r {
+  animation: danceHairBounce 0.72s ease-in-out infinite reverse;
+  transform-origin: 128px 54px;
+}
+
+.animate-dance-note {
+  animation: danceNoteFloat 1.8s ease-out infinite;
+}
+
+/* Flying sparkling diamonds arcing to the top-left diamond counter */
+@keyframes diamondFlyToCounter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(var(--burst-x), var(--burst-y), 0) scale(1.15) rotate(24deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(var(--target-x), var(--target-y), 0) scale(0.85) rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--target-x), var(--target-y), 0) scale(0.3) rotate(220deg);
+  }
+}
+
+.animate-diamond-fly {
+  animation: diamondFlyToCounter 1.15s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes counterPop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+}
+
+.animate-counter-pop {
+  animation: counterPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-footer-breathe,
+  .animate-micro-sparkle,
+  .animate-logo-float,
+  .animate-logo-sheen,
+  .animate-name-float,
+  .animate-dance-bounce,
+  .animate-dance-sway,
+  .animate-dance-arm-l,
+  .animate-dance-arm-r,
+  .animate-dance-hair-l,
+  .animate-dance-hair-r {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores an authenticated player's Lh words stream progress, settings, custom footer dedication, and bonus rewards.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player's display name for greeting and default footer badge.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "currentLevel": {
+          "type": "number",
+          "description": "Current active level number (1 to 10000)."
+        },
+        "highestLevel": {
+          "type": "number",
+          "description": "Highest level reached by the player."
+        },
+        "gems": {
+          "type": "number",
+          "description": "Player's current gem balance."
+        },
+        "languageMode": {
+          "type": "string",
+          "description": "Selected campaign language mode.",
+          "enum": ["auto", "english", "tagalog"]
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether Web Audio synthesized sound effects are enabled."
+        },
+        "themePreset": {
+          "type": "string",
+          "description": "Selected animated background preset or custom uploaded photo.",
+          "enum": ["lanterns", "sunset_castle", "starry_night", "autumn_forest", "custom"]
+        },
+        "motionEnabled": {
+          "type": "boolean",
+          "description": "Whether Ken Burns zoom-and-pan and floating particles are active."
+        },
+        "bgDimness": {
+          "type": "number",
+          "description": "Background contrast overlay opacity from 0.1 to 0.8."
+        },
+        "footerName": {
+          "type": "string",
+          "description": "Custom illuminated name or dedication displayed below the letter wheel.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "footerGlowColor": {
+          "type": "string",
+          "description": "Selected glow color palette for the footer badge.",
+          "enum": ["gold", "rose", "purple", "cyan"]
+        },
+        "bonusJarProgress": {
+          "type": "number",
+          "description": "Current fill count toward the next Bonus Jar reward (0 to 10)."
+        },
+        "totalBonusWords": {
+          "type": "number",
+          "description": "Lifetime count of extra valid bonus words found."
+        },
+        "lastDailySpinDate": {
+          "type": "string",
+          "description": "ISO date string (YYYY-MM-DD) of the last claimed daily wheel spin.",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "tagalogMilestoneSeen": {
+          "type": "boolean",
+          "description": "Whether the Level 1,000 Tagalog Master unlock celebration has been displayed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "currentLevel",
+        "highestLevel",
+        "gems",
+        "languageMode",
+        "soundEnabled",
+        "themePreset",
+        "motionEnabled",
+        "bgDimness",
+        "footerName",
+        "footerGlowColor",
+        "bonusJarProgress",
+        "totalBonusWords",
+        "lastDailySpinDate",
+        "tagalogMilestoneSeen",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private player progress and personalization profile strictly owned by the authenticated user."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Lh words stream",
+  "description": "A serene mobile-portrait English-to-Tagalog word-connect crossword game with 2,000+ procedural levels, synthesized Web Audio sound effects, animated scenic themes, glowing custom footer dedication, and Google cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
